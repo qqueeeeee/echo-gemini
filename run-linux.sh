@@ -1,4 +1,6 @@
 #!/bin/sh
 set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-exec python3 "$root/scripts/launch.py" "$@"
+. "$root/scripts/unix-tools.sh"
+python=$(find_python) || { echo 'Run ./setup-linux.sh first.' >&2; exit 1; }
+exec "$python" "$root/scripts/launch.py" "$@"

@@ -4,13 +4,17 @@ Gemini Echo turns a rooted second-generation Echo Dot into a Gemini Live speaker
 
 ## Run on your laptop
 
-Install Python 3.11 or newer, Git, and Android SDK Platform-Tools. Put `adb` on PATH and make sure `adb devices` lists your Echo as `device`. On Linux, a Python installation may need its separate `venv` package and USB device permissions. Plug in the rooted Echo with a USB data cable. The laptop needs internet access.
+Run the setup command for your host to install missing Python, Git, and ADB. If Git isn't installed yet, sign in to GitHub in your browser and use **Code → Download ZIP**, then extract it and open the extracted folder.
 
-| Host | Run from the cloned folder |
-| --- | --- |
-| macOS | `./run-macos.sh` |
-| Linux | `./run-linux.sh` |
-| Windows PowerShell | `powershell -NoProfile -ExecutionPolicy Bypass -File ./run-windows.ps1` |
+| Host | One-time setup | Run |
+| --- | --- | --- |
+| macOS | `sh ./setup-macos.sh` | `sh ./run-macos.sh` |
+| Linux | `sh ./setup-linux.sh` | `sh ./run-linux.sh` |
+| Windows PowerShell | `powershell -NoProfile -ExecutionPolicy Bypass -File ./setup-windows.ps1` | `powershell -NoProfile -ExecutionPolicy Bypass -File ./run-windows.ps1` |
+
+Windows uses Winget for Python and Git and puts a missing ADB in `.tools/platform-tools`. macOS uses Homebrew and may prompt to install Apple's command-line tools. Linux supports APT, DNF, and Pacman. System package installs may ask for administrator permission. The run scripts pick up the tools without requiring you to edit PATH. [Winget](https://learn.microsoft.com/windows/package-manager/winget/install) · [Homebrew](https://brew.sh/) · [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
+
+Plug the rooted Echo into the laptop with a USB data cable. The laptop needs internet access. On Linux, USB device permissions are configured by the distribution.
 
 On the first run the launcher installs the Python dependencies and downloads the signed Biscuit binaries. It prompts privately for your Gemini API key if it isn't already set in the environment or a local `.env`. A key entered at the prompt is used for that session only. Make a copy of `.env.example` as `.env` for local configuration if you prefer. [Google Live API](https://aistudio.google.com/docs/live-api/capabilities)
 
